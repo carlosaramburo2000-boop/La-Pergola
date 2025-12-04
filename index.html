@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>La Pérgola · Salón de Eventos | Playas de Tijuana</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="La Pérgola, salón de eventos en Playas de Tijuana. Ideal para bodas, XV años, graduaciones y eventos empresariales. Sitio demostrativo listo para personalizar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #0b1120;
+      --card: #020617;
+      --accent: #eab308;
+      --accent-soft: #facc15;
+      --accent-muted: #fef9c3;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --radius: 18px;
+      --shadow: 0 20px 60px rgba(15,23,42,0.9);
+      --danger: #f97373;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #020617 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(15,23,42,0.98), rgba(15,23,42,0.92));
+      border-bottom: 1px solid rgba(148,163,184,0.3);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(250,204,21,0.8);
+      background: radial-gradient(circle at top, #facc15 0, #0f172a 40%, #020617 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 34px rgba(250,204,21,0.45);
+    }
+
+    .logo-circle span {
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      font-size: 0.9rem;
+      color: #020617;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-text strong {
+      font-family: "Playfair Display", serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .brand-text span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+      border-radius: 999px;
+      transition: width 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-soft);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn-nav {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(250,204,21,0.6);
+      background: radial-gradient(circle at top, #facc15, #a16207);
+      color: #020617;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(250,204,21,0.55);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn-nav:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 20px 50px rgba(250,204,21,0.7);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      width: 22px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--text);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 46px 0 68px;
+      border-bottom: 1px solid rgba(148,163,184,0.16);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.05fr);
+      gap: 38px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.4rem, 3.7vw, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero-title span {
+      color: var(--accent-soft);
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 20px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      font-size: 0.8rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.6);
+      background: rgba(15,23,42,0.9);
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      background: radial-gradient(circle at top, #facc15, #a16207);
+      color: #020617;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+      box-shadow: 0 26px 70px rgba(15,23,42,0.95);
+    }
+
+    .btn-secondary {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-secondary span.icon {
+      font-size: 1rem;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(15,23,42,0.9);
+      color: var(--accent-soft);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-meta strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--accent-soft);
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top, #111827, #020617);
+      border-radius: 24px;
+      padding: 16px 16px 18px;
+      border: 1px solid rgba(148,163,184,0.55);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card-img {
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      max-height: 200px;
+    }
+
+    .hero-card-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card-strip div {
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .hero-card-info {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card-info strong {
+      color: var(--accent-soft);
+    }
+
+    /* SECCIONES GENERALES */
+    section {
+      padding: 46px 0 56px;
+    }
+
+    .section-header {
+      margin-bottom: 26px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(15,23,42,0.96);
+      border-radius: var(--radius);
+      padding: 16px 16px 18px;
+      border: 1px solid rgba(148,163,184,0.4);
+      box-shadow: 0 16px 40px rgba(15,23,42,0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-img {
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      max-height: 190px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .card-text {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .card-meta {
+      margin-top: auto;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .card ul li {
+      margin-bottom: 4px;
+    }
+
+    .price {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent-soft);
+      margin-top: 4px;
+    }
+
+    /* TESTIMONIOS */
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at top, #facc15, #0f172a);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #020617;
+      margin-bottom: 6px;
+    }
+
+    .quote {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .quote-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .quote-role {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* CONTACTO */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .contact-card {
+      background: rgba(15,23,42,0.97);
+      border-radius: var(--radius);
+      padding: 18px 16px 20px;
+      border: 1px solid rgba(148,163,184,0.5);
+      box-shadow: var(--shadow);
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.7);
+      background: #020617;
+      color: var(--text);
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent-soft);
+      box-shadow: 0 0 0 1px rgba(250,204,21,0.4);
+      background: #020617;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .btn-submit {
+      margin-top: 4px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: radial-gradient(circle at top, #facc15, #a16207);
+      color: #020617;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn-submit:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow: 0 22px 55px rgba(15,23,42,0.95);
+    }
+
+    .contact-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .info-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .info-title {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .info-body {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .info-body strong {
+      color: var(--accent-soft);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(148,163,184,0.4);
+      padding: 18px 0 22px;
+      margin-top: 30px;
+      background: rgba(2,6,23,0.98);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-soft);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 60px;
+        background: rgba(15,23,42,0.98);
+        border-bottom: 1px solid rgba(148,163,184,0.4);
+        padding: 10px 16px 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        transform: translateY(-10px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+      .nav-links.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      .nav-toggle {
+        display: flex;
+      }
+      .btn-nav {
+        width: 100%;
+        text-align: center;
+      }
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="nav-left">
+          <div class="logo-circle">
+            <span>LP</span>
+          </div>
+          <div class="brand-text">
+            <strong>La Pérgola</strong>
+            <span>Salón de Eventos · Playas de Tijuana</span>
+          </div>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#inicio">Inicio</a>
+          <a href="#salon">El salón</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#cotizaciones">Cotizaciones</a>
+          <a href="#contacto">Contacto</a>
+          <!-- REEMPLAZA EL TELÉFONO EN href Y TEXTO -->
+          <a href="tel:+526640000000" class="btn-nav">Llamar: (664) 000 00 00</a>
+        </div>
+
+        <div class="nav-toggle" id="navToggle">
+          <span></span><span></span><span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="inicio">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">Salón de eventos en Playas de Tijuana</div>
+            <h1 class="hero-title">
+              Celebra tus momentos más importantes<br/>
+              en <span>La Pérgola</span>.
+            </h1>
+            <p class="hero-subtitle">
+              Un salón pensado para bodas, XV años, graduaciones y eventos empresariales
+              que buscan elegancia, ambiente cálido y una ubicación estratégica en Playas de Tijuana.
+            </p>
+
+            <div class="hero-tags">
+              <span class="hero-tag">Bodas</span>
+              <span class="hero-tag">XV Años</span>
+              <span class="hero-tag">Graduaciones</span>
+              <span class="hero-tag">Eventos empresariales</span>
+            </div>
+
+            <div class="hero-actions">
+              <!-- REEMPLAZA EL NÚMERO DE WHATSAPP -->
+              <button class="btn-primary" onclick="window.open('https://wa.me/526640000000?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20informaci%C3%B3n%20sobre%20La%20P%C3%A9rgola%20para%20un%20evento','_blank')">
+                Agendar por WhatsApp
+              </button>
+              <button class="btn-secondary" onclick="document.getElementById('cotizaciones').scrollIntoView({behavior:'smooth'})">
+                <span class="icon">📄</span> Ver cotizaciones de ejemplo
+              </button>
+            </div>
+
+            <div class="hero-meta">
+              <div>
+                <strong>Capacidad estimada</strong>
+                Hasta ~150 invitados (dependiendo del montaje).*
+              </div>
+              <div>
+                <strong>Horario</strong>
+                Lunes a domingo · 10:00 a 23:00 hrs (ejemplo).
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-card">
+            <div class="hero-card-img">
+              <img src="https://images.pexels.com/photos/169211/pexels-photo-169211.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Evento en salón">
+            </div>
+            <div class="hero-card-strip">
+              <div>
+                <img src="https://images.pexels.com/photos/2659475/pexels-photo-2659475.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Decoración">
+              </div>
+              <div>
+                <img src="https://images.pexels.com/photos/1692113/pexels-photo-1692113.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Iluminación">
+              </div>
+              <div>
+                <img src="https://images.pexels.com/photos/1857157/pexels-photo-1857157.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Detalle de evento">
+              </div>
+            </div>
+            <div class="hero-card-info">
+              <span><strong>Ubicación:</strong> Playas de Tijuana (referencia).</span>
+              <span>*Contenido demostrativo. Reemplazar con datos reales.</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- EL SALÓN / AMENIDADES -->
+    <section id="salon">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">El salón y sus amenidades</div>
+          <h2 class="section-title">Un espacio completo para tu evento.</h2>
+          <p class="section-sub">
+            Aquí puedes describir las características reales del salón La Pérgola: dimensiones, ubicación exacta,
+            vista, estacionamiento, etc. El texto actual es de ejemplo y puedes editarlo a tu gusto.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="pill">Amenidades</div>
+            <h3 class="card-title">Lo que incluye el salón</h3>
+            <ul>
+              <li>Área principal para invitados.</li>
+              <li>Pista de baile (según montaje).</li>
+              <li>Área de cocina / catering (demo).</li>
+              <li>Baños para damas y caballeros.</li>
+              <li>Posibilidad de área para mesa de postres o candy bar.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="pill">Horario (ejemplo)</div>
+            <h3 class="card-title">Horarios sugeridos</h3>
+            <ul>
+              <li>Lunes a viernes: 16:00 – 23:00 hrs.</li>
+              <li>Sábados: 12:00 – 23:00 hrs.</li>
+              <li>Domingos: 12:00 – 22:00 hrs.</li>
+              <li>Montaje y desmontaje acordados según contrato.</li>
+            </ul>
+            <p class="card-text">Reemplaza estos horarios con la información oficial del salón.</p>
+          </article>
+
+          <article class="card">
+            <div class="pill">Ubicación</div>
+            <h3 class="card-title">Playas de Tijuana</h3>
+            <p class="card-text">
+              Texto de ejemplo: “La Pérgola se encuentra en la zona de Playas de Tijuana, con fácil acceso desde la
+              vía principal, cercana a hoteles y puntos clave de la ciudad.”
+            </p>
+            <p class="card-text">Aquí puedes agregar un mapa o enlace a Google Maps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Servicios</div>
+          <h2 class="section-title">Servicios que ofrece el salón.</h2>
+          <p class="section-sub">
+            A continuación se muestran ejemplos de servicios habituales en un salón de eventos como La Pérgola.
+            Ajusta, agrega o elimina según lo que realmente ofrezcan.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="pill">Renta del salón</div>
+            <h3 class="card-title">Uso del espacio</h3>
+            <p class="card-text">
+              Renta del salón por bloque de horas, ideal para eventos sociales y corporativos.
+            </p>
+            <ul>
+              <li>Bloques vespertinos o nocturnos (ejemplo).</li>
+              <li>Personal de acceso básico (seguridad/recepción).</li>
+              <li>Uso de instalaciones acordadas en contrato.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="pill">Montaje y mobiliario</div>
+            <h3 class="card-title">Montaje del evento</h3>
+            <p class="card-text">
+              Montaje de mesas, sillas y área de pista de baile (si aplica).
+            </p>
+            <ul>
+              <li>Mobiliario estándar (mesas redondas/cuadradas).</li>
+              <li>Sillas básicas o vestidas (según paquete).</li>
+              <li>Área designada para DJ o grupo musical.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="pill">Servicios extra</div>
+            <h3 class="card-title">Complementos opcionales</h3>
+            <p class="card-text">
+              Servicios que pueden ofrecerse directamente o mediante proveedores recomendados.
+            </p>
+            <ul>
+              <li>Audio, DJ y producción de sonido.</li>
+              <li>Decoración temática y florales.</li>
+              <li>Proyección, pantallas y fotografía.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COTIZACIONES -->
+    <section id="cotizaciones">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Cotizaciones</div>
+          <h2 class="section-title">Ejemplos de paquetes y precios de referencia.</h2>
+          <p class="section-sub">
+            Estos precios son totalmente referenciales para presentar la estructura visual de la web.
+            Sustitúyelos por las tarifas reales del salón La Pérgola.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="pill">Paquete Básico</div>
+            <h3 class="card-title">Evento social entre semana</h3>
+            <p class="card-text">
+              Ideal para eventos pequeños o reuniones empresariales entre semana.
+            </p>
+            <ul>
+              <li>Renta del salón (5 horas).</li>
+              <li>Mobiliario básico.</li>
+              <li>Personal de acceso.</li>
+            </ul>
+            <p class="price">Desde $12,000 MXN*</p>
+            <p class="card-text">*Precio demo. Reemplazar por tarifa real.</p>
+          </article>
+
+          <article class="card">
+            <div class="pill">Paquete Clásico</div>
+            <h3 class="card-title">XV Años / Boda pequeña</h3>
+            <p class="card-text">
+              Pensado para eventos sociales con invitados moderados.
+            </p>
+            <ul>
+              <li>Renta del salón (7 horas).</li>
+              <li>Mobiliario estándar y pista.</li>
+              <li>Área para DJ y fotografía.</li>
+            </ul>
+            <p class="price">Desde $20,000 MXN*</p>
+            <p class="card-text">*Precio demo. Reemplazar por tarifa real.</p>
+          </article>
+
+          <article class="card">
+            <div class="pill">Paquete Premium</div>
+            <h3 class="card-title">Boda / Evento grande</h3>
+            <p class="card-text">
+              Para eventos con más invitados y necesidades especiales.
+            </p>
+            <ul>
+              <li>Renta del salón (8 horas o más).</li>
+              <li>Mobiliario premium.</li>
+              <li>Apoyo en coordinación el día del evento.</li>
+            </ul>
+            <p class="price">Desde $28,000 MXN*</p>
+            <p class="card-text">*Precio demo. Reemplazar por tarifa real.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="opiniones">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Testimonios</div>
+          <h2 class="section-title">Comentarios de ejemplo.</h2>
+          <p class="section-sub">
+            Aquí puedes colocar reseñas reales de tus clientes. Por ahora, se muestran frases de demostración.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="avatar">AR</div>
+            <p class="quote">
+              “Nuestro evento fue increíble. El salón se adaptó perfecto a lo que habíamos imaginado.”
+            </p>
+            <div class="quote-name">Ana R.</div>
+            <div class="quote-role">Boda (testimonio demo)</div>
+          </article>
+
+          <article class="card">
+            <div class="avatar">JG</div>
+            <p class="quote">
+              “La ubicación en Playas de Tijuana fue ideal para los invitados. El montaje se veía muy elegante.”
+            </p>
+            <div class="quote-name">Jorge G.</div>
+            <div class="quote-role">XV Años (demo)</div>
+          </article>
+
+          <article class="card">
+            <div class="avatar">MC</div>
+            <p class="quote">
+              “Usamos el salón para un evento empresarial y la organización fue muy profesional.”
+            </p>
+            <div class="quote-name">María C.</div>
+            <div class="quote-role">Evento corporativo (demo)</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Contacto</div>
+          <h2 class="section-title">Agenda tu evento o pide información.</h2>
+          <p class="section-sub">
+            Este formulario es de demostración. Puedes conectarlo al correo del salón, a WhatsApp o a un sistema interno.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3 style="margin-bottom:6px;">Formulario de cotización</h3>
+            <p style="font-size:0.86rem; color:var(--muted);">
+              Llena tus datos y la información de tu evento. En una implementación real, esta solicitud se enviaría al equipo de La Pérgola.
+            </p>
+
+            <form onsubmit="event.preventDefault(); alert('Formulario de ejemplo enviado. Aquí iría la lógica real.');">
+              <div class="row-2">
+                <div>
+                  <label for="nombre">Nombre completo</label>
+                  <input id="nombre" type="text" placeholder="Ej. Juan Pérez" required>
+                </div>
+                <div>
+                  <label for="tel">Teléfono</label>
+                  <input id="tel" type="tel" placeholder="Ej. 664 000 00 00" required>
+                </div>
+              </div>
+
+              <div class="row-2">
+                <div>
+                  <label for="email">Correo electrónico</label>
+                  <input id="email" type="email" placeholder="tucorreo@email.com">
+                </div>
+                <div>
+                  <label for="evento">Tipo de evento</label>
+                  <select id="evento" required>
+                    <option value="">Selecciona una opción</option>
+                    <option>Boda</option>
+                    <option>XV Años</option>
+                    <option>Graduación</option>
+                    <option>Evento empresarial</option>
+                    <option>Otro</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row-2">
+                <div>
+                  <label for="invitados">Número de invitados</label>
+                  <input id="invitados" type="number" min="10" placeholder="Ej. 120">
+                </div>
+                <div>
+                  <label for="fecha">Fecha tentativa</label>
+                  <input id="fecha" type="date">
+                </div>
+              </div>
+
+              <div>
+                <label for="mensaje">Comentarios adicionales</label>
+                <textarea id="mensaje" placeholder="Cuéntanos más sobre tu evento (horario, temática, servicios que necesitas, etc.)."></textarea>
+              </div>
+
+              <button class="btn-submit" type="submit">Enviar solicitud (demo)</button>
+              <p class="contact-note">
+                * Sitio demostrativo generado con IA. Sustituye textos, telefonos y enlaces por la información oficial del salón.
+              </p>
+            </form>
+          </div>
+
+          <div class="info-stack">
+            <div>
+              <div class="info-title">Teléfono y WhatsApp</div>
+              <div class="info-body">
+                <!-- REEMPLAZA TEL Y WHATSAPP AQUÍ -->
+                <p><strong>Teléfono:</strong> (664) 000 00 00</p>
+                <p><strong>WhatsApp:</strong> +52 664 000 00 00</p>
+                <p style="font-size:0.78rem; color:var(--muted);">Sustituye por los datos reales de La Pérgola.</p>
+              </div>
+            </div>
+            <div>
+              <div class="info-title">Horarios de atención (ejemplo)</div>
+              <div class="info-body">
+                Lunes a domingo: 10:00 a 20:00 hrs.<br>
+                Atención vía llamada, WhatsApp o visita previa cita.
+              </div>
+            </div>
+            <div>
+              <div class="info-title">Siguientes pasos</div>
+              <div class="info-body">
+                · Reemplazar datos de contacto por los oficiales.<br>
+                · Cambiar imágenes de stock por fotos reales del salón.<br>
+                · Conectar botón de WhatsApp y formulario a los canales reales.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span>© <span id="year"></span> La Pérgola · Salón de Eventos en Playas de Tijuana · Sitio de ejemplo generado con IA.</span>
+        <div class="footer-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#salon">El salón</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#cotizaciones">Cotizaciones</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Año dinámico
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Toggle menú móvil
+    const navToggle = document.getElementById("navToggle");
+    const navLinks  = document.getElementById("navLinks");
+    navToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+  </script>
+</body>
+</html>
